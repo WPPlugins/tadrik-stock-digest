@@ -7,7 +7,7 @@ Requires Plugins: woocommerce
 Tested up to: 7.1
 WC requires at least: 8.6
 WC tested up to: 11.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ The digest is sent to one or more recipients (up to 10) at a store-local hour yo
 All product types with stock management enabled are included (simple and variation). Variable parents are skipped because they don't hold stock themselves. Sales pace is calculated from completed and processing orders within a configurable window. Cost comes from WooCommerce's own cost of goods or the popular cost-of-goods plugins (`get_cogs_value()`, `_wc_cog_cost`, `_alg_wc_cog_cost`); products with no cost are counted separately, so you can see what's missing.
 
 Works with HPOS (High-Performance Order Storage) and the block cart and checkout. Made by Tadrik, the small-tools company behind Tadrik Inbox. Questions: hello@tadrik.com.
+
+**Also from Tadrik**
+[Tadrik Restock](https://tadrik.com/restock/): shoppers join a waitlist on sold-out products and get an email when they return. Free.
 
 == Installation ==
 
@@ -79,10 +82,16 @@ The Plugins screen shows a short question when you deactivate this plugin: why a
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: the email showed currency symbols as HTML code (`&#36;` instead of the dollar sign), and the same for apostrophes and ampersands in some store and product names. Values and names now read as they should.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes the currency symbol in the digest email (it showed `&#36;` instead of the dollar sign).
 
 = 1.0.0 =
 Initial release.

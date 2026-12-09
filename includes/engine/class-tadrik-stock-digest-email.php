@@ -16,6 +16,7 @@ final class Tadrik_Stock_Digest_Email {
 	 * @return string Email subject.
 	 */
 	public static function subject( array $report, $store_name ) {
+		$store_name = self::plain( $store_name );
 		if ( self::is_empty( $report ) ) {
 			return 'Stock digest for ' . $store_name . ': all good';
 		}
@@ -38,6 +39,8 @@ final class Tadrik_Stock_Digest_Email {
 	 * @return string HTML email body.
 	 */
 	public static function html( array $report, $store_name, $currency ) {
+		$store_name    = self::plain( $store_name );
+		$currency      = self::plain( $currency );
 		$store_escaped = htmlspecialchars( $store_name, ENT_QUOTES, 'UTF-8' );
 
 		$html = '<html><head><meta charset="UTF-8"></head><body style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; line-height: 1.5; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">';
@@ -95,7 +98,9 @@ final class Tadrik_Stock_Digest_Email {
 	 * @return string Plain text email body.
 	 */
 	public static function text( array $report, $store_name, $currency ) {
-		$lines = array();
+		$store_name = self::plain( $store_name );
+		$currency   = self::plain( $currency );
+		$lines      = array();
 
 		$lines[] = 'Stock digest for ' . $store_name;
 		$lines[] = '';
@@ -104,7 +109,7 @@ final class Tadrik_Stock_Digest_Email {
 		if ( ! empty( $report['out_of_stock'] ) ) {
 			$lines[] = 'Out of stock';
 			foreach ( $report['out_of_stock'] as $row ) {
-				$line = '- ' . $row['name'] . ' (' . $row['sku'] . '): ' . $row['stock'];
+				$line = '- ' . self::plain( $row['name'] ) . ' (' . self::plain( $row['sku'] ) . '): ' . $row['stock'];
 				if ( isset( $row['threshold'] ) ) {
 					$line .= ' (threshold: ' . $row['threshold'] . ')';
 				}
@@ -120,7 +125,7 @@ final class Tadrik_Stock_Digest_Email {
 		if ( ! empty( $report['low_stock'] ) ) {
 			$lines[] = 'Low stock';
 			foreach ( $report['low_stock'] as $row ) {
-				$line = '- ' . $row['name'] . ' (' . $row['sku'] . '): ' . $row['stock'];
+				$line = '- ' . self::plain( $row['name'] ) . ' (' . self::plain( $row['sku'] ) . '): ' . $row['stock'];
 				if ( isset( $row['threshold'] ) ) {
 					$line .= ' (threshold: ' . $row['threshold'] . ')';
 				}
@@ -133,7 +138,7 @@ final class Tadrik_Stock_Digest_Email {
 		if ( ! empty( $report['reorder'] ) ) {
 			$lines[] = 'Reorder soon';
 			foreach ( $report['reorder'] as $row ) {
-				$line = '- ' . $row['name'] . ' (' . $row['sku'] . '): ' . $row['stock'];
+				$line = '- ' . self::plain( $row['name'] ) . ' (' . self::plain( $row['sku'] ) . '): ' . $row['stock'];
 				if ( isset( $row['days_of_cover'] ) && null !== $row['days_of_cover'] ) {
 					$line .= ' (' . $row['days_of_cover'] . ' days cover)';
 				}
@@ -149,7 +154,7 @@ final class Tadrik_Stock_Digest_Email {
 		if ( ! empty( $report['dead_stock'] ) ) {
 			$lines[] = 'Dead stock';
 			foreach ( $report['dead_stock'] as $row ) {
-				$line = '- ' . $row['name'] . ' (' . $row['sku'] . '): ' . $row['stock'];
+				$line = '- ' . self::plain( $row['name'] ) . ' (' . self::plain( $row['sku'] ) . '): ' . $row['stock'];
 				if ( isset( $row['value'] ) && null !== $row['value'] ) {
 					$line .= ' (value: ' . $currency . number_format( $row['value'], 2, '.', ',' ) . ')';
 				}
@@ -203,7 +208,7 @@ final class Tadrik_Stock_Digest_Email {
 			$html .= '<tr>';
 			foreach ( $columns as $column ) {
 				$value = isset( $row[ $column ] ) ? $row[ $column ] : '';
-				$display = self::format_value( $column, $value, $currency );
+				$display = self::plain( self::format_value( $column, $value, $currency ) );
 				$display_escaped = htmlspecialchars( $display, ENT_QUOTES, 'UTF-8' );
 				$html .= '<td style="padding: 8px; border-bottom: 1px solid #eee;">' . $display_escaped . '</td>';
 			}
@@ -268,6 +273,17 @@ final class Tadrik_Stock_Digest_Email {
 			default:
 				return (string) $value;
 		}
+	}
+
+	/**
+	 * Text as the reader should see it. WordPress keeps the store name HTML-encoded and WooCommerce
+	 * returns currency symbols as entities (&#36; for $), so decode before escaping, or the email shows &#36;.
+	 *
+	 * @param mixed $text Text that may hold HTML entities.
+	 * @return string
+	 */
+	public static function plain( $text ) {
+		return html_entity_decode( (string) $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	}
 
 	/**

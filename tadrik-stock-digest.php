@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          Tadrik Stock Digest
  * Description:          One daily or weekly email with what is out, low, selling fast or not selling, and what your stock is worth.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( defined( 'TADRIK_STOCK_DIGEST_VERSION' ) ) {
 	return;
 }
 
-define( 'TADRIK_STOCK_DIGEST_VERSION', '1.0.0' );
+define( 'TADRIK_STOCK_DIGEST_VERSION', '1.0.1' );
 define( 'TADRIK_STOCK_DIGEST_FILE', __FILE__ );
 define( 'TADRIK_STOCK_DIGEST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TADRIK_STOCK_DIGEST_URL', plugin_dir_url( __FILE__ ) );
