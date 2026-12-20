@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:          Tadrik Stock Digest
+ * Plugin Name:          Tadrik Restock – Low Stock & Dead Stock Email Report for WooCommerce
  * Description:          One daily or weekly email with what is out, low, selling fast or not selling, and what your stock is worth.
- * Version:              1.0.1
+ * Version:              1.0.2
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -13,7 +13,7 @@
  * Text Domain:          tadrik-stock-digest
  * Domain Path:          /languages
  * WC requires at least: 8.6
- * WC tested up to:      11.2
+ * WC tested up to:      11.4
  *
  * @package Tadrik_Stock_Digest
  */
@@ -25,7 +25,7 @@ if ( defined( 'TADRIK_STOCK_DIGEST_VERSION' ) ) {
 	return;
 }
 
-define( 'TADRIK_STOCK_DIGEST_VERSION', '1.0.1' );
+define( 'TADRIK_STOCK_DIGEST_VERSION', '1.0.2' );
 define( 'TADRIK_STOCK_DIGEST_FILE', __FILE__ );
 define( 'TADRIK_STOCK_DIGEST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TADRIK_STOCK_DIGEST_URL', plugin_dir_url( __FILE__ ) );

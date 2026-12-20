@@ -1,21 +1,23 @@
-=== Tadrik Stock Digest – Low Stock Email Report for WooCommerce ===
+=== Tadrik Restock – Low Stock & Dead Stock Email Report for WooCommerce ===
 Contributors: tadrik
 Tags: woocommerce, low stock, out of stock, inventory, email report
 Requires at least: 6.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 8.6
-WC tested up to: 11.2
-Stable tag: 1.0.1
+WC tested up to: 11.4
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-One daily or weekly email with what is out, low, selling fast or not selling, and what your stock is worth.
+Low stock email for WooCommerce: one daily or weekly report of out of stock, low stock, reorder soon and dead stock.
 
 == Description ==
 
-WooCommerce sends one email per product when it hits its low-stock level, with no overview, no value and no dead stock. Tadrik Stock Digest replaces that with a single daily or weekly email that shows:
+**How do you get one low stock report for your whole WooCommerce store?** This free plugin emails it to you daily or weekly. It was called Tadrik Stock Digest; it is now part of Tadrik Restock, and the slug and your settings stay the same.
+
+WooCommerce sends one email per product when it hits its low-stock level, with no overview, no value and no dead stock. This report replaces that with a single daily or weekly email that shows:
 
 * **Out of stock** — products with zero or negative stock.
 * **Low stock** — products at or below their low-stock threshold.
@@ -27,10 +29,12 @@ The digest is sent to one or more recipients (up to 10) at a store-local hour yo
 
 All product types with stock management enabled are included (simple and variation). Variable parents are skipped because they don't hold stock themselves. Sales pace is calculated from completed and processing orders within a configurable window. Cost comes from WooCommerce's own cost of goods or the popular cost-of-goods plugins (`get_cogs_value()`, `_wc_cog_cost`, `_alg_wc_cog_cost`); products with no cost are counted separately, so you can see what's missing.
 
-Works with HPOS (High-Performance Order Storage) and the block cart and checkout. Made by Tadrik, the small-tools company behind Tadrik Inbox. Questions: hello@tadrik.com.
+Works with HPOS (High-Performance Order Storage) and the block cart and checkout. Made by Tadrik. Questions: hello@tadrik.com.
 
 **Also from Tadrik**
-[Tadrik Restock](https://tadrik.com/restock/): shoppers join a waitlist on sold-out products and get an email when they return. Free.
+* [Tadrik Restock](https://tadrik.com/restock/): shoppers join a waitlist on a sold-out product and get an email when it is back. Free.
+* [Tadrik Offers](https://tadrik.com/offers/): free gifts over a spend level and quantity deals. Free.
+* [Tadrik Profit](https://tadrik.com/profit/): see what each order leaves you.
 
 == Installation ==
 
@@ -41,6 +45,22 @@ Works with HPOS (High-Performance Order Storage) and the block cart and checkout
 5. Click **Send a test digest now** to verify the email looks right.
 
 == Frequently Asked Questions ==
+
+= How do I get a low stock email for all my WooCommerce products at once? =
+
+Set a recipient, daily or weekly, and a send hour under WooCommerce > Stock Digest. Each email lists out of stock, low stock, reorder soon and dead stock together.
+
+= Does this plugin send back-in-stock emails to my customers? =
+
+No. It emails you, the store owner. For emails to shoppers, use the free [Tadrik Restock plugin](https://tadrik.com/restock/).
+
+= How can customers join a waitlist for an out-of-stock product? =
+
+Not with this report. Tadrik Restock adds a "notify me" form to sold-out products and emails the people on the list when stock returns.
+
+= What is the difference between a waitlist and a pre-order? =
+
+A waitlist only records who wants to hear when a product is back; nobody pays. A pre-order takes the order, and often a payment or deposit, before the stock arrives.
 
 = Which products are included? =
 
@@ -74,13 +94,16 @@ Yes. The plugin uses `wc_get_orders()` and `wc_get_products()`, which are HPOS-c
 
 == External services ==
 
-The digest is sent through your own site's email (wp_mail) to the addresses you enter. The plugin sends no other data anywhere while you use it. The one exception is optional: when you deactivate it, the Plugins screen asks why. Only if you click "Send & deactivate" does it send your chosen reason, your optional note (up to 500 characters) and the plugin, WordPress, WooCommerce and PHP versions to Tadrik's feedback service at ops.tadrik.com. It never sends your site address, your email address or any other personal data, and "Skip & deactivate" sends nothing. Privacy: https://tadrik.com/privacy.html.
+The digest is sent through your own site's email (wp_mail) to the addresses you enter. The plugin sends no other data anywhere while you use it. The one exception is optional: when you deactivate it, the Plugins screen asks why. Only if you click "Send & deactivate" does it send your chosen reason, your optional note (up to 500 characters) and the plugin, WordPress, WooCommerce and PHP versions to Tadrik's feedback service at ops.tadrik.com. It never sends your site address, your email address or any other personal data, and "Skip & deactivate" sends nothing. Privacy: https://tadrik.com/privacy.
 
 == Privacy ==
 
-The Plugins screen shows a short question when you deactivate this plugin: why are you deactivating? It is optional. Only if you click "Send & deactivate" does the plugin send your chosen reason, your optional note (up to 500 characters) and the plugin, WordPress, WooCommerce and PHP versions to Tadrik's feedback service at ops.tadrik.com. It never sends your site address, your email address or any other personal data, and "Skip & deactivate" sends nothing. Privacy: https://tadrik.com/privacy.html.
+The Plugins screen shows a short question when you deactivate this plugin: why are you deactivating? It is optional. Only if you click "Send & deactivate" does the plugin send your chosen reason, your optional note (up to 500 characters) and the plugin, WordPress, WooCommerce and PHP versions to Tadrik's feedback service at ops.tadrik.com. It never sends your site address, your email address or any other personal data, and "Skip & deactivate" sends nothing. Privacy: https://tadrik.com/privacy.
 
 == Changelog ==
+
+= 1.0.2 =
+* New plugin name and listing text. No changes to how the plugin works.
 
 = 1.0.1 =
 * Fix: the email showed currency symbols as HTML code (`&#36;` instead of the dollar sign), and the same for apostrophes and ampersands in some store and product names. Values and names now read as they should.
